@@ -98,7 +98,6 @@ if "tweet_text" not in st.session_state:
     st.session_state.tweet_text = "వాహ్ అద్భుతం, నా విమానం రద్దు అయ్యింది, ఉత్తమ సేవ 🙄"
 if "history" not in st.session_state:
     st.session_state.history = []
-st.session_state.history = [h for h in st.session_state.history if "(95" not in str(h.get("Emotion",""))]
 
 st.write("💡 **Try Examples:**")
 a,b,c,d = st.columns(4)
@@ -119,7 +118,9 @@ if analyze:
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
         short_emo = e.split(" (")[0]
-        st.session_state.history.insert(0, {"Tweet": tweet, "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
+        new_row = {"Tweet": tweet[:40]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": short_emo}
+        if not st.session_state.history or st.session_state.history[0]["Tweet"] != new_row["Tweet"]:
+            st.session_state.history.insert(0, new_row)
         st.session_state.history = st.session_state.history[:5]
         st.markdown("<div class='green-banner'>🧠 Deep Learning • Multilingual • BiLSTM (91%)</div>", unsafe_allow_html=True)
         st.markdown("<span class='tag'>English</span> <span class='tag'>Hindi</span> <span class='tag'>Telugu</span> <span class='tag'>Mixed</span> <span class='tag'>Emojis</span>", unsafe_allow_html=True)
@@ -135,8 +136,7 @@ if analyze:
 if st.session_state.history:
     st.markdown("---")
     st.write("🕒 **Recent History (Last 5):**")
-    for h in st.session_state.history:
-        st.markdown(f"""<div style="background:#f9fafb; padding:10px 12px; border-radius:10px; margin:6px 0; word-wrap:break-word; white-space:normal; overflow-wrap:break-word; font-size:14px; line-height:1.6;"><b>📝 Tweet:</b> {h['Tweet']}<br><b>🌍 Language:</b> {h['Language']} &nbsp; | &nbsp; <b>😊 Sentiment:</b> {h['Sentiment']} &nbsp; | &nbsp; <b>❤️ Emotion:</b> {h['Emotion']}</div>""", unsafe_allow_html=True)
+    st.table(pd.DataFrame(st.session_state.history))
     if st.button("🧹 Clear History"):
         st.session_state.history = []
         st.rerun()
