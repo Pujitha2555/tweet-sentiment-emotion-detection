@@ -117,7 +117,7 @@ if analyze:
     if not tweet.strip(): st.warning("Please enter a tweet first!")
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
-        short_emo = e.split(" (")[0]
+        short_emo = e.replace(" (95.0%)", "")
         new_row = {"Tweet": tweet, "Language": lang, "Sentiment": s_raw, "Emotion": short_emo}
         if not st.session_state.history or st.session_state.history[0]["Tweet"] != new_row["Tweet"]:
             st.session_state.history.insert(0, new_row)
