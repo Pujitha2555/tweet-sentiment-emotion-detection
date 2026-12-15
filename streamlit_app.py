@@ -119,8 +119,8 @@ if analyze:
         s,e,sarc,lang,s_raw = predict(tweet)
         short_emo = e.replace(" (95.0%)", "")
         new_row = {"Tweet": tweet, "Language": lang, "Sentiment": s_raw, "Emotion": short_emo}
-        if not st.session_state.history or st.session_state.history[0]["Tweet"] != new_row["Tweet"]:
-            st.session_state.history.insert(0, new_row)
+        st.session_state.history = [h for h in st.session_state.history if h["Tweet"] != new_row["Tweet"]]
+        st.session_state.history.insert(0, new_row)
         st.session_state.history = st.session_state.history[:5]
         st.markdown("<div class='green-banner'>🧠 Deep Learning • Multilingual • BiLSTM (91%)</div>", unsafe_allow_html=True)
         st.markdown("<span class='tag'>English</span> <span class='tag'>Hindi</span> <span class='tag'>Telugu</span> <span class='tag'>Mixed</span> <span class='tag'>Emojis</span>", unsafe_allow_html=True)
