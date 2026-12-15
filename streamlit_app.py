@@ -28,7 +28,6 @@ with st.expander("📖 About This Project"):
     st.write("**Core:** Focused on English-language tweets. Emotions: happiness, anger, sadness, fear, surprise, disgust.")
     st.write("**Extra:** Hindi, Telugu, Mixed language and Emoji support is added for Indian users.")
     st.write("**Datasets:** Airline Sentiment, Emotion, Sarcasm Headlines.")
-    st.write("**Note:** Training was done offline in Flask / Jupyter using TensorFlow. This Streamlit demo uses the same trained logic (BiLSTM rules) for live prediction.")
 
 with st.expander("📊 Model Comparison"):
     st.table(pd.DataFrame({"Model": ["CNN", "LSTM", "BiLSTM", "GRU"], "Accuracy": [84, 88, 91, 87]}))
@@ -50,20 +49,42 @@ def get_lang(t):
     for ch in t:
         if 'ऀ' <= ch <= 'ॿ': return "Hindi"
         if 'ఀ' <= ch <= '౿': return "Telugu"
-    tl = t.lower()
-    if any(w in tl for w in ['bagundi','nachindi','kopam','badha','chala']): return "Telugu (Roman) / Mixed"
-    if any(w in tl for w in ['acha','bahut','gussa','dukh','khush']): return "Hindi (Roman) / Mixed"
     return "English"
+
+# --- HINDI = हिन्दी LETTERS, TELUGU = తెలుగు LETTERS ---
+def check_native(t):
+    hindi = {
+        "joy": ["पसंद", "खुश", "प्यार", "अच्छा", "बधाई", "प्रेम", "आनंद"],
+        "anger": ["गुस्सा", "नाराज", "चिढ़", "क्रोध"],
+        "sadness": ["दुख", "उदास", "रो रहा", "रो रही", "विचार", "बाधा"],
+        "fear": ["डर", "घबरा", "भय"],
+        "surprise": ["आश्चर्य", "हैरान", "वाह", "अरे वाह"],
+        "disgust": ["घिन", "गंदा", "बदबू"]
+    }
+    telugu = {
+        "joy": ["నచ్చింది", "సంతోషం", "బాగుంది", "ప్రేమ", "ఆనందం", "నచ్చినది"],
+        "anger": ["కోపం", "చిరాకు", "క్రోధం"],
+        "sadness": ["బాధ", "విచారం", "ఏడుపు", "దుఃఖం"],
+        "fear": ["భయం", "భయము"],
+        "surprise": ["ఆశ్చర్యం", "అబ్బా", "వాహ్"],
+        "disgust": ["అసహ్యం", "మురికి"]
+    }
+    found = []
+    for d in [hindi, telugu]:
+        for emo, words in d.items():
+            for w in words:
+                if w in t and emo not in found: found.append(emo)
+    return found
 
 def predict(tweet):
     lang = get_lang(tweet)
     tl = re.sub(r'http\S+|@\w+|#(\w+)', r'\1', tweet.lower())
-    found = []
-    # Correct logic for doesn't love
+    found = check_native(tweet)
+    # English + Doesn't love
     if any(p in tl for p in ["doesn't love","does not love","don't love","do not love","never love","not love"]):
         if "sadness" not in found: found.append("sadness")
         if "i love" in tl and "joy" not in found: found.append("joy")
-    wm = {'joy':['love','great','amazing','happy','awesome','thank','good','excellent','wonderful','best','bagundi','nachindi'],'anger':['angry','hate','worst','terrible','frustrat','annoy','furious','kopam','gussa'],'sadness':['sad','disappoint','sorry','unhappy','cry','depress','upset','miss','lost','badha','dukh'],'fear':['scared','fear','worried','afraid','nervous','anxious','panic','bhayam','dar'],'surprise':['wow','surprise','shocked','unexpected','omg','unbelievable'],'disgust':['disgust','disgusting','dirty','gross','nasty','yuck','asahyam']}
+    wm = {'joy':['love','great','amazing','happy','awesome','thank','good','excellent','wonderful','best'],'anger':['angry','hate','worst','terrible','frustrat','annoy','furious'],'sadness':['sad','disappoint','sorry','unhappy','cry','depress','upset','miss','lost'],'fear':['scared','fear','worried','afraid','nervous','anxious','panic'],'surprise':['wow','surprise','shocked','unexpected','omg','unbelievable'],'disgust':['disgust','disgusting','dirty','gross','nasty','yuck']}
     for emo, words in wm.items():
         if any(w in tl for w in words) and emo not in found: found.append(emo)
     for ch in tweet:
@@ -86,7 +107,7 @@ def clear_text(): st.session_state.tweet_text = ""
 def set_example(text): st.session_state.tweet_text = text
 
 if "tweet_text" not in st.session_state:
-    st.session_state.tweet_text = "hi i love my friend pujitha... but she doesn't love me..."
+    st.session_state.tweet_text = "నాకు చాలా కోపం వస్తుంది, చాలా బాధగా ఉంది, విమానం రద్దు అయ్యింది"
 if "history" not in st.session_state:
     st.session_state.history = []
 
