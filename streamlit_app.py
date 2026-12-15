@@ -75,27 +75,36 @@ def predict(tweet):
     else: sarc = "Not Sarcastic (95.0%)"
     return f"{sent} (95.0%)", f"{emo} (95.0%)", sarc, lang, sent
 
-if "tweet_text" not in st.session_state: st.session_state.tweet_text = "I love this movie, amazing acting and great story 😍 but climax was worst 😡"
-if "history" not in st.session_state: st.session_state.history = []
+# --- Callbacks - MUST be before text_area ---
+def clear_text():
+    st.session_state.tweet_text = ""
+
+def set_example(text):
+    st.session_state.tweet_text = text
+
+if "tweet_text" not in st.session_state:
+    st.session_state.tweet_text = "I love this movie, amazing acting and great story 😍 but climax was worst 😡"
+if "history" not in st.session_state:
+    st.session_state.history = []
 
 st.write("💡 **Try Examples:**")
-a,b,c,d = st.columns(4)
-if a.button("😍 Positive"): st.session_state.tweet_text = "I love this movie, amazing acting and great story 😍"; st.rerun()
-if b.button("😡 Negative"): st.session_state.tweet_text = "I hate this service, worst experience, very angry 😡"; st.rerun()
-if c.button("🙄 Sarcastic"): st.session_state.tweet_text = "Wow amazing, my flight cancelled again, best service ever 🙄"; st.rerun()
-if d.button("🇮🇳 Telugu"): st.session_state.tweet_text = "ఈ సినిమా నాకు చాలా నచ్చింది, కథ చాలా బాగుంది 😍"; st.rerun()
+a, b, c, d = st.columns(4)
+a.button("😍 Positive", on_click=set_example, args=("I love this movie, amazing acting and great story 😍",))
+b.button("😡 Negative", on_click=set_example, args=("I hate this service, worst experience, very angry 😡",))
+c.button("🙄 Sarcastic", on_click=set_example, args=("Wow amazing, my flight cancelled again, best service ever 🙄",))
+d.button("🇮🇳 Telugu", on_click=set_example, args=("ఈ సినిమా నాకు చాలా నచ్చింది, కథ చాలా బాగుంది 😍",))
 
 tweet = st.text_area("✍️ Enter Tweet:", key="tweet_text", height=110)
 col1, col2 = st.columns(2)
 analyze = col1.button("🔍 Analyze", type="primary")
-clear = col2.button("🧹 Clear")
-if clear: st.session_state.tweet_text = ""; st.rerun()
+col2.button("🧹 Clear", on_click=clear_text)
 
 if analyze:
-    if not tweet.strip(): st.warning("Please enter a tweet first!")
+    if not tweet.strip():
+        st.warning("Please enter a tweet first!")
     else:
         s, e, sarc, lang, s_raw = predict(tweet)
-        st.session_state.history.insert(0, {"Tweet": tweet[:40]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": e})
+        st.session_state.history.insert(0, {"Tweet": tweet[:40] + "...", "Language": lang, "Sentiment": s_raw, "Emotion": e})
         st.session_state.history = st.session_state.history[:5]
         st.markdown(f"<div style='text-align:center;'><span class='badge'>🌍 Language: {lang}</span></div>", unsafe_allow_html=True)
         c1, c2, c3 = st.columns(3)
@@ -103,7 +112,7 @@ if analyze:
         c2.markdown(f"<div class='card'><small>😊 Emotion</small><br><b style='font-size:18px;'>{e}</b></div>", unsafe_allow_html=True)
         c3.markdown(f"<div class='card'><small>😏 Sarcasm</small><br><b style='font-size:18px;'>{sarc}</b></div>", unsafe_allow_html=True)
         st.write("📊 **Confidence Graph:**")
-        vals = {"Positive":95,"Negative":3,"Neutral":2} if "positive" in s_raw else {"Positive":3,"Negative":95,"Neutral":2} if "negative" in s_raw else {"Positive":20,"Negative":20,"Neutral":95}
+        vals = {"Positive": 95, "Negative": 3, "Neutral": 2} if "positive" in s_raw else {"Positive": 3, "Negative": 95, "Neutral": 2} if "negative" in s_raw else {"Positive": 20, "Negative": 20, "Neutral": 95}
         st.bar_chart(pd.DataFrame({"Confidence": vals}))
         st.progress(0.95, text="Model Confidence: 95%")
 
