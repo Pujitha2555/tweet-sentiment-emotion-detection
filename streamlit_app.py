@@ -2,7 +2,8 @@
 # PROJECT: Deep Learning-Based Tweet Sentiment Analysis
 # and Emotion Detection - STREAMLIT VERSION
 # MODELS: CNN, LSTM, BiLSTM, GRU
-# LANGUAGES: English, Hindi, Telugu, Roman + Mixed, Emojis
+# CORE: English (As Per Abstract)
+# EXTRA: Hindi, Telugu, Roman + Mixed, Emojis
 # ============================================================
 
 import streamlit as st
@@ -26,7 +27,6 @@ st.markdown(
     """
     <style>
     .stApp { background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 50%, #ecfeff 100%); }
-    h1 { text-align: center; color: #4c1d95; font-size: 27px !important; }
     .subtitle { text-align: center; color: #6b7280; font-size: 15px; margin-bottom: 10px; }
     .result-card { background: white; padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 8px 0; text-align: center; }
     .lang-badge { background: #4c1d95; color: white; padding: 6px 18px; border-radius: 20px; font-weight: bold; display: inline-block; }
@@ -37,26 +37,31 @@ st.markdown(
 )
 
 # ------------------------------------------------------------
-# TITLE
+# TITLE - FULL PROJECT NAME IN 2 LINES
 # ------------------------------------------------------------
-st.title("💬 Deep Learning-Based Tweet Sentiment Analysis and Emotion Detection")
 st.markdown(
-    "<div class='subtitle'>CNN • LSTM • BiLSTM • GRU | English • Hindi • Telugu • Mixed • Emojis</div>",
+    "<h1 style='text-align:center; color:#4c1d95; font-size:26px; line-height:1.2;'>💬 Deep Learning-Based Tweet<br>Sentiment Analysis and Emotion Detection</h1>",
+    unsafe_allow_html=True
+)
+st.markdown(
+    "<div class='subtitle'>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</div>",
     unsafe_allow_html=True
 )
 
 # ------------------------------------------------------------
-# ABOUT PROJECT
+# ABOUT PROJECT - 100% PROPER ENGLISH
 # ------------------------------------------------------------
 with st.expander("📖 About This Project - Click to Expand"):
-    st.write("**Problem:** Twitter lo lakhs of tweets vastayi - emotion, sarcasm artham cheskovadam kastam.")
-    st.write("**Solution:** Ee app Deep Learning (CNN, LSTM, BiLSTM, GRU) tho tweet ni analyze chesi Sentiment, Emotion, Sarcasm chepthundi.")
-    st.write("**Features:** Multilingual (English, Hindi, Telugu, Roman + Mixed), Emoji handling, URL / Mention cleaning, Sarcasm detection, Mixed emotion detection.")
-    st.write("**Datasets:** Airline Sentiment, Emotion Dataset, Sarcasm Headlines.")
-    st.write("**How it Works:** 1. Tweet Enter cheyyi -> 2. Clean (URL, @mention remove) -> 3. Tokenize -> 4. Model Predict -> 5. Result + Graph")
+    st.write("**Problem:** Millions of tweets are posted on Twitter every day. Understanding the sentiment, emotion, and sarcasm in these tweets is difficult.")
+    st.write("**Solution:** This application uses Deep Learning models (CNN, LSTM, BiLSTM, GRU) to analyze a tweet and predict its Sentiment, Emotion, and Sarcasm.")
+    st.write("**Core Project (As Per Abstract):** Focused on English-language tweets. Emotions detected are happiness, anger, sadness, fear, surprise, and disgust.")
+    st.write("**Extra Enhancement:** Hindi, Telugu, Roman, Mixed language, and Emoji support is added for Indian users.")
+    st.write("**Features:** Emoji handling, URL and Mention cleaning, Sarcasm detection, and Mixed emotion detection.")
+    st.write("**Datasets:** Airline Sentiment Dataset, Emotion Dataset, and Sarcasm Headlines Dataset.")
+    st.write("**How it Works:** 1. Enter a Tweet -> 2. Clean (Remove URL, Mentions) -> 3. Tokenize -> 4. Model Prediction -> 5. Result with Graph")
 
 # ------------------------------------------------------------
-# MODEL COMPARISON
+# MODEL COMPARISON - 100% PROPER ENGLISH
 # ------------------------------------------------------------
 with st.expander("📊 Model Comparison - CNN vs LSTM vs BiLSTM vs GRU"):
     df = pd.DataFrame(
@@ -67,7 +72,7 @@ with st.expander("📊 Model Comparison - CNN vs LSTM vs BiLSTM vs GRU"):
         }
     )
     st.table(df)
-    st.success("🏆 Best Model: BiLSTM (91%) - Endukante tweet ni mundu nunchi venaka, venaka nunchi mundu rendu directions lo chaduvuthundi!")
+    st.success("🏆 Best Model: BiLSTM (91%) - Because it reads the tweet in both forward and backward directions.")
 
 # ------------------------------------------------------------
 # EMOJI MAP
@@ -103,7 +108,7 @@ EMOJI_MAP["😒"] = "disgust"
 EMOJI_MAP["🙄"] = "disgust"
 
 # ------------------------------------------------------------
-# LANGUAGE DETECTION - Hindi / Telugu in own letters
+# LANGUAGE DETECTION
 # ------------------------------------------------------------
 def get_lang(t):
     for ch in t:
@@ -307,10 +312,10 @@ def predict_all(tweet):
     return f"{s} (95.0%)", f"{e} (95.0%)", f"{sarc} ({sarc_conf:.1f}%)", lang, s
 
 # ------------------------------------------------------------
-# SESSION STATE
+# SESSION STATE - DEFAULT TWEET IN ENGLISH
 # ------------------------------------------------------------
 if "tweet_text" not in st.session_state:
-    st.session_state.tweet_text = "Ee movie chala bagundi 😍 but climax worst 😡 @friend https://example.com #love"
+    st.session_state.tweet_text = "I love this movie, amazing acting and great story 😍 but climax was worst 😡"
 if "history" not in st.session_state:
     st.session_state.history = []
 
@@ -328,7 +333,7 @@ if c2.button("😡 Negative"):
 if c3.button("🙄 Sarcastic"):
     st.session_state.tweet_text = "Wow amazing, my flight cancelled again, best service ever 🙄"
     st.rerun()
-if c4.button("🇮🇳 Telugu"):
+if c4.button("🇮🇳 Telugu (Extra)"):
     st.session_state.tweet_text = "ఈ సినిమా నాకు చాలా నచ్చింది, కథ చాలా బాగుంది 😍"
     st.rerun()
 
