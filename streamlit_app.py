@@ -9,7 +9,7 @@ st.markdown("""
 .stApp { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #4c1d95 100%); }
 .block-container { background: white !important; border-radius: 22px !important; padding: 24px 22px !important; box-shadow: 0 10px 40px rgba(0,0,0,0.3); margin-top: 20px !important; }
 .header { text-align: center; padding: 6px 0 14px 0; }
-.header h1 { font-size: 24px; line-height: 1.3; margin: 0; color: #b71c1c; font-weight: 900; }
+.header h1 { font-size: 24px; line-height: 1.3; margin: 0; color: #1e40af; font-weight: 900; }
 .header h2 { font-size: 15px; color: #0288d1; margin: 8px 0 0; }
 .header p { margin: 6px 0 0; font-size: 12px; color: #6a1b9a; font-weight: bold; }
 .green-banner { background: linear-gradient(90deg, #059669, #22c55e); color: white; text-align: center; padding: 10px; border-radius: 12px; font-weight: bold; font-size: 14px; margin: 12px 0; }
@@ -20,7 +20,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<div class='header'><h1>🐦 DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
+st.markdown("<div class='header'><h1><img src='https://cdn-icons-png.flaticon.com/512/733/733579.png' width='38' style='vertical-align:middle;'> DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
 
 with st.expander("📖 About This Project"):
     st.write("**Problem:** Millions of tweets are posted every day. Understanding sentiment, emotion and sarcasm is difficult.")
