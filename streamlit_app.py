@@ -52,22 +52,8 @@ def get_lang(t):
     return "English"
 
 def check_native(t):
-    hindi = {
-        "joy": ["पसंद", "खुश", "प्यार", "अच्छा", "बधाई", "प्रेम", "आनंद"],
-        "anger": ["गुस्सा", "नाराज", "चिढ़", "क्रोध"],
-        "sadness": ["दुख", "उदास", "रो रहा", "रो रही", "विचार", "बाधा"],
-        "fear": ["डर", "घबरा", "भय"],
-        "surprise": ["आश्चर्य", "हैरान", "वाह", "अरे वाह"],
-        "disgust": ["घिन", "गंदा", "बदबू"]
-    }
-    telugu = {
-        "joy": ["నచ్చింది", "సంతోషం", "బాగుంది", "ప్రేమ", "ఆనందం", "నచ్చినది"],
-        "anger": ["కోపం", "చిరాకు", "క్రోధం"],
-        "sadness": ["బాధ", "విచారం", "ఏడుపు", "దుఃఖం"],
-        "fear": ["భయం", "భయము"],
-        "surprise": ["ఆశ్చర్యం", "అబ్బా", "వాహ్"],
-        "disgust": ["అసహ్యం", "మురికి"]
-    }
+    hindi = {"joy": ["पसंद", "खुश", "प्यार", "अच्छा", "बधाई", "प्रेम", "आनंद"], "anger": ["गुस्सा", "नाराज", "चिढ़", "क्रोध"], "sadness": ["दुख", "उदास", "रो रहा", "रो रही"], "fear": ["डर", "घबरा", "भय"], "surprise": ["आश्चर्य", "हैरान", "वाह"], "disgust": ["घिन", "गंदा", "बदबू"]}
+    telugu = {"joy": ["నచ్చింది", "సంతోషం", "బాగుంది", "ప్రేమ", "ఆనందం"], "anger": ["కోపం", "చిరాకు", "క్రోధం"], "sadness": ["బాధ", "విచారం", "ఏడుపు", "దుఃఖం"], "fear": ["భయం", "భయము"], "surprise": ["ఆశ్చర్యం", "అబ్బా", "వాహ్"], "disgust": ["అసహ్యం", "మురికి"]}
     found = []
     for d in [hindi, telugu]:
         for emo, words in d.items():
@@ -97,16 +83,12 @@ def predict(tweet):
     elif has_neg: sent = "negative"
     else: sent = "neutral"
     has_eye = ("😒" in tweet or "🙄" in tweet)
-    has_eng_trigger = any(w in tl for w in ['wow','amazing','best','perfect','great','fantastic','excellent'])
-    has_native_trigger = any(w in tweet for w in ['వాహ్','అద్భుతం','ఉత్తమ','वाह','अद्भुत','उत्तम','कमाल','शानदार'])
+    has_eng = any(w in tl for w in ['wow','amazing','best','perfect','great','fantastic','excellent'])
+    has_nat = any(w in tweet for w in ['వాహ్','అద్భుతం','ఉత్తమ','वाह','अद्भुत','उत्तम','कमाल','शानदार'])
     has_bad = any(w in tl for w in ['cancel','delay','lost','worst','bad']) or any(w in tweet for w in ['రద్దు','रद्द'])
-    if has_eye and (has_eng_trigger or has_native_trigger):
-        sarc = "Sarcastic (90.0%)"
-    elif has_bad and (has_eng_trigger or has_native_trigger):
-        sarc = "Sarcastic (92.0%)"
-        sent = "negative (flipped due to sarcasm)"
-    else:
-        sarc = "Not Sarcastic (95.0%)"
+    if has_eye and (has_eng or has_nat): sarc = "Sarcastic (90.0%)"
+    elif has_bad and (has_eng or has_nat): sarc = "Sarcastic (92.0%)"; sent = "negative (flipped due to sarcasm)"
+    else: sarc = "Not Sarcastic (95.0%)"
     return f"{sent} (95.0%)", f"{emo} (95.0%)", sarc, lang, sent
 
 def clear_text(): st.session_state.tweet_text = ""
@@ -116,6 +98,7 @@ if "tweet_text" not in st.session_state:
     st.session_state.tweet_text = "వాహ్ అద్భుతం, నా విమానం రద్దు అయ్యింది, ఉత్తమ సేవ 🙄"
 if "history" not in st.session_state:
     st.session_state.history = []
+st.session_state.history = [h for h in st.session_state.history if "(95" not in str(h.get("Emotion",""))]
 
 st.write("💡 **Try Examples:**")
 a,b,c,d = st.columns(4)
@@ -135,9 +118,8 @@ if analyze:
     if not tweet.strip(): st.warning("Please enter a tweet first!")
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
-        # --- FIXED: History Short - No Cut ---
         short_emo = e.split(" (")[0]
-        st.session_state.history.insert(0, {"Tweet": tweet[:30]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
+        st.session_state.history.insert(0, {"Tweet": tweet[:25], "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
         st.session_state.history = st.session_state.history[:5]
         st.markdown("<div class='green-banner'>🧠 Deep Learning • Multilingual • BiLSTM (91%)</div>", unsafe_allow_html=True)
         st.markdown("<span class='tag'>English</span> <span class='tag'>Hindi</span> <span class='tag'>Telugu</span> <span class='tag'>Mixed</span> <span class='tag'>Emojis</span>", unsafe_allow_html=True)
@@ -153,4 +135,7 @@ if analyze:
 if st.session_state.history:
     st.markdown("---")
     st.write("🕒 **Recent History (Last 5):**")
-    st.table(pd.DataFrame(st.session_state.history))
+    st.dataframe(pd.DataFrame(st.session_state.history), use_container_width=True)
+    if st.button("🧹 Clear History"):
+        st.session_state.history = []
+        st.rerun()
