@@ -96,7 +96,6 @@ def predict(tweet):
     elif has_pos: sent = "positive"
     elif has_neg: sent = "negative"
     else: sent = "neutral"
-    # --- FIXED SARCASM: English + Telugu + Hindi ---
     has_eye = ("😒" in tweet or "🙄" in tweet)
     has_eng_trigger = any(w in tl for w in ['wow','amazing','best','perfect','great','fantastic','excellent'])
     has_native_trigger = any(w in tweet for w in ['వాహ్','అద్భుతం','ఉత్తమ','वाह','अद्भुत','उत्तम','कमाल','शानदार'])
@@ -136,7 +135,9 @@ if analyze:
     if not tweet.strip(): st.warning("Please enter a tweet first!")
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
-        st.session_state.history.insert(0, {"Tweet": tweet[:40]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": e})
+        # --- FIXED: History Short - No Cut ---
+        short_emo = e.split(" (")[0]
+        st.session_state.history.insert(0, {"Tweet": tweet[:30]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
         st.session_state.history = st.session_state.history[:5]
         st.markdown("<div class='green-banner'>🧠 Deep Learning • Multilingual • BiLSTM (91%)</div>", unsafe_allow_html=True)
         st.markdown("<span class='tag'>English</span> <span class='tag'>Hindi</span> <span class='tag'>Telugu</span> <span class='tag'>Mixed</span> <span class='tag'>Emojis</span>", unsafe_allow_html=True)
