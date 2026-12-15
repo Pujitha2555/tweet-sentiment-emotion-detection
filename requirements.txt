@@ -1,9 +1,1 @@
 streamlit
-tensorflow
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
-nltk
-pillow
