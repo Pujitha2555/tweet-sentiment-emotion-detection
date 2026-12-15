@@ -6,17 +6,18 @@ st.set_page_config(page_title="Deep Learning-Based Tweet Sentiment Analysis and 
 
 st.markdown("""
 <style>
-.stApp { background: #f0f2f5; }
-.header { background: #1d9bf0; color: white; padding: 22px 14px; border-radius: 18px; text-align: center; }
-.header h1 { font-size: 24px; line-height: 1.3; margin: 0; }
-.header p { margin: 8px 0 0; font-size: 14px; opacity: 0.9; }
+.stApp { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.header { background: white; color: #1a237e; padding: 28px 18px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.header h1 { font-size: 26px; line-height: 1.3; margin: 0; color: #1a237e; }
+.header p { margin: 10px 0 0; font-size: 14px; color: #555; }
 .card { background: white; padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); margin: 10px 0; text-align: center; }
 .badge { background: #4c1d95; color: white; padding: 6px 18px; border-radius: 20px; font-weight: bold; }
 .stButton button { border-radius: 12px !important; font-weight: bold !important; width: 100%; }
+.stTextArea textarea { border-radius: 15px !important; border: 2px solid #667eea !important; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<div class='header'><h1>Deep Learning-Based Tweet<br>Sentiment Analysis and Emotion Detection</h1><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
+st.markdown("<div class='header'><h1>🧠 Deep Learning-Based Tweet<br>Sentiment Analysis and Emotion Detection</h1><p>Multilingual Sentiment, Emotion & Sarcasm Detection<br>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
 
 with st.expander("📖 About This Project"):
     st.write("**Problem:** Millions of tweets are posted every day. Understanding sentiment, emotion and sarcasm is difficult.")
@@ -75,7 +76,6 @@ def predict(tweet):
     else: sarc = "Not Sarcastic (95.0%)"
     return f"{sent} (95.0%)", f"{emo} (95.0%)", sarc, lang, sent
 
-# --- Callbacks - MUST be before text_area ---
 def clear_text():
     st.session_state.tweet_text = ""
 
