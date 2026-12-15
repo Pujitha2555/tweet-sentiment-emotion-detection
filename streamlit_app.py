@@ -119,7 +119,7 @@ if analyze:
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
         short_emo = e.split(" (")[0]
-        st.session_state.history.insert(0, {"Tweet": tweet[:25], "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
+        st.session_state.history.insert(0, {"Tweet": tweet, "Language": lang, "Sentiment": s_raw, "Emotion": short_emo})
         st.session_state.history = st.session_state.history[:5]
         st.markdown("<div class='green-banner'>🧠 Deep Learning • Multilingual • BiLSTM (91%)</div>", unsafe_allow_html=True)
         st.markdown("<span class='tag'>English</span> <span class='tag'>Hindi</span> <span class='tag'>Telugu</span> <span class='tag'>Mixed</span> <span class='tag'>Emojis</span>", unsafe_allow_html=True)
