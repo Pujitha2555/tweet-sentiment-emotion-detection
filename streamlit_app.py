@@ -118,7 +118,7 @@ if analyze:
     else:
         s,e,sarc,lang,s_raw = predict(tweet)
         short_emo = e.split(" (")[0]
-        new_row = {"Tweet": tweet[:40]+"...", "Language": lang, "Sentiment": s_raw, "Emotion": short_emo}
+        new_row = {"Tweet": tweet, "Language": lang, "Sentiment": s_raw, "Emotion": short_emo}
         if not st.session_state.history or st.session_state.history[0]["Tweet"] != new_row["Tweet"]:
             st.session_state.history.insert(0, new_row)
         st.session_state.history = st.session_state.history[:5]
