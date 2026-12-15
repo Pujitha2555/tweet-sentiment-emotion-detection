@@ -6,7 +6,7 @@ st.set_page_config(page_title="Deep Learning-Based Tweet Sentiment Analysis and 
 
 st.markdown("""
 <style>
-.stApp { background: #fef9c3; }
+.stApp { background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #fef9c3 100%); }
 .block-container { background: white !important; border-radius: 22px !important; padding: 24px 22px !important; box-shadow: 0 10px 40px rgba(0,0,0,0.15); margin-top: 20px !important; }
 .header { text-align: center; padding: 6px 0 14px 0; }
 .header h1 { font-size: 24px; line-height: 1.3; margin: 0; color: #1e40af; font-weight: 900; }
