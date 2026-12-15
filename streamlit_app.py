@@ -22,7 +22,7 @@ st.markdown("""
 
 st.markdown("<div class='header'><h1><img src='https://cdn-icons-png.flaticon.com/512/733/733579.png' width='38' style='vertical-align:middle;'> DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
 
-with st.expander("📖 About This Project"):
+with st.expander("📖 About"):
     st.write("**Problem:** Millions of tweets are posted every day. Understanding sentiment, emotion and sarcasm is difficult.")
     st.write("**Solution:** This app uses Deep Learning models (CNN, LSTM, BiLSTM, GRU) to predict Sentiment, Emotion and Sarcasm.")
     st.write("**Core:** Focused on English-language tweets. Emotions: happiness, anger, sadness, fear, surprise, disgust.")
