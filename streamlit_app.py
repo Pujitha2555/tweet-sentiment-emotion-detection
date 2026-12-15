@@ -135,7 +135,8 @@ if analyze:
 if st.session_state.history:
     st.markdown("---")
     st.write("🕒 **Recent History (Last 5):**")
-    st.dataframe(pd.DataFrame(st.session_state.history), use_container_width=True)
+    for h in st.session_state.history:
+        st.markdown(f"""<div style="background:#f9fafb; padding:10px 12px; border-radius:10px; margin:6px 0; word-wrap:break-word; white-space:normal; overflow-wrap:break-word; font-size:14px; line-height:1.6;"><b>📝 Tweet:</b> {h['Tweet']}<br><b>🌍 Language:</b> {h['Language']} &nbsp; | &nbsp; <b>😊 Sentiment:</b> {h['Sentiment']} &nbsp; | &nbsp; <b>❤️ Emotion:</b> {h['Emotion']}</div>""", unsafe_allow_html=True)
     if st.button("🧹 Clear History"):
         st.session_state.history = []
         st.rerun()
