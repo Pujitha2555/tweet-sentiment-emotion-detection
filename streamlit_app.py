@@ -6,18 +6,21 @@ st.set_page_config(page_title="Deep Learning-Based Tweet Sentiment Analysis and 
 
 st.markdown("""
 <style>
-.stApp { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.header { background: white; color: #1a237e; padding: 28px 18px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-.header h1 { font-size: 26px; line-height: 1.3; margin: 0; color: #1a237e; }
-.header p { margin: 10px 0 0; font-size: 14px; color: #555; }
-.card { background: white; padding: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); margin: 10px 0; text-align: center; }
-.badge { background: #4c1d95; color: white; padding: 6px 18px; border-radius: 20px; font-weight: bold; }
-.stButton button { border-radius: 12px !important; font-weight: bold !important; width: 100%; }
-.stTextArea textarea { border-radius: 15px !important; border: 2px solid #667eea !important; }
+.stApp { background: #fff5f5; }
+.header { background: white; padding: 22px 14px; border-radius: 16px; text-align: center; border: 3px solid #e53935; }
+.header h1 { font-size: 25px; line-height: 1.3; margin: 0; color: #b71c1c; font-weight: 900; }
+.header h2 { font-size: 16px; color: #0288d1; margin: 10px 0 0; }
+.header p { margin: 8px 0 0; font-size: 13px; color: #6a1b9a; font-weight: bold; }
+.card-sent { background: #e8f5e9; padding: 16px; border-radius: 16px; text-align: center; border: 2px solid #2e7d32; }
+.card-emo { background: #f3e5f5; padding: 16px; border-radius: 16px; text-align: center; border: 2px solid #7b1fa2; }
+.card-sarc { background: #fff3e0; padding: 16px; border-radius: 16px; text-align: center; border: 2px solid #ef6c00; }
+.badge { background: #6a1b9a; color: white; padding: 6px 18px; border-radius: 20px; font-weight: bold; }
+.stButton button { border-radius: 12px !important; font-weight: bold !important; width: 100%; background: #0288d1 !important; color: white !important; }
+.stTextArea textarea { border-radius: 15px !important; border: 2px solid #e53935 !important; background: white !important; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<div class='header'><h1>🧠 Deep Learning-Based Tweet<br>Sentiment Analysis and Emotion Detection</h1><p>Multilingual Sentiment, Emotion & Sarcasm Detection<br>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
+st.markdown("<div class='header'><h1>DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
 
 with st.expander("📖 About This Project"):
     st.write("**Problem:** Millions of tweets are posted every day. Understanding sentiment, emotion and sarcasm is difficult.")
@@ -108,9 +111,9 @@ if analyze:
         st.session_state.history = st.session_state.history[:5]
         st.markdown(f"<div style='text-align:center;'><span class='badge'>🌍 Language: {lang}</span></div>", unsafe_allow_html=True)
         c1, c2, c3 = st.columns(3)
-        c1.markdown(f"<div class='card'><small>💚 Sentiment</small><br><b style='font-size:18px;'>{s}</b></div>", unsafe_allow_html=True)
-        c2.markdown(f"<div class='card'><small>😊 Emotion</small><br><b style='font-size:18px;'>{e}</b></div>", unsafe_allow_html=True)
-        c3.markdown(f"<div class='card'><small>😏 Sarcasm</small><br><b style='font-size:18px;'>{sarc}</b></div>", unsafe_allow_html=True)
+        c1.markdown(f"<div class='card-sent'><small style='color:#2e7d32; font-weight:bold;'>💚 Sentiment</small><br><b style='font-size:18px; color:#1b5e20;'>{s}</b></div>", unsafe_allow_html=True)
+        c2.markdown(f"<div class='card-emo'><small style='color:#7b1fa2; font-weight:bold;'>😊 Emotion</small><br><b style='font-size:18px; color:#4a148c;'>{e}</b></div>", unsafe_allow_html=True)
+        c3.markdown(f"<div class='card-sarc'><small style='color:#ef6c00; font-weight:bold;'>😏 Sarcasm</small><br><b style='font-size:18px; color:#e65100;'>{sarc}</b></div>", unsafe_allow_html=True)
         st.write("📊 **Confidence Graph:**")
         vals = {"Positive": 95, "Negative": 3, "Neutral": 2} if "positive" in s_raw else {"Positive": 3, "Negative": 95, "Neutral": 2} if "negative" in s_raw else {"Positive": 20, "Negative": 20, "Neutral": 95}
         st.bar_chart(pd.DataFrame({"Confidence": vals}))
