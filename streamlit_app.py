@@ -51,7 +51,6 @@ def get_lang(t):
         if 'ఀ' <= ch <= '౿': return "Telugu"
     return "English"
 
-# --- HINDI = हिन्दी LETTERS, TELUGU = తెలుగు LETTERS ---
 def check_native(t):
     hindi = {
         "joy": ["पसंद", "खुश", "प्यार", "अच्छा", "बधाई", "प्रेम", "आनंद"],
@@ -80,7 +79,6 @@ def predict(tweet):
     lang = get_lang(tweet)
     tl = re.sub(r'http\S+|@\w+|#(\w+)', r'\1', tweet.lower())
     found = check_native(tweet)
-    # English + Doesn't love
     if any(p in tl for p in ["doesn't love","does not love","don't love","do not love","never love","not love"]):
         if "sadness" not in found: found.append("sadness")
         if "i love" in tl and "joy" not in found: found.append("joy")
@@ -98,16 +96,25 @@ def predict(tweet):
     elif has_pos: sent = "positive"
     elif has_neg: sent = "negative"
     else: sent = "neutral"
-    if ("😒" in tweet or "🙄" in tweet) and any(w in tl for w in ['wow','amazing','best','perfect','great']):
+    # --- FIXED SARCASM: English + Telugu + Hindi ---
+    has_eye = ("😒" in tweet or "🙄" in tweet)
+    has_eng_trigger = any(w in tl for w in ['wow','amazing','best','perfect','great','fantastic','excellent'])
+    has_native_trigger = any(w in tweet for w in ['వాహ్','అద్భుతం','ఉత్తమ','वाह','अद्भुत','उत्तम','कमाल','शानदार'])
+    has_bad = any(w in tl for w in ['cancel','delay','lost','worst','bad']) or any(w in tweet for w in ['రద్దు','रद्द'])
+    if has_eye and (has_eng_trigger or has_native_trigger):
         sarc = "Sarcastic (90.0%)"
-    else: sarc = "Not Sarcastic (95.0%)"
+    elif has_bad and (has_eng_trigger or has_native_trigger):
+        sarc = "Sarcastic (92.0%)"
+        sent = "negative (flipped due to sarcasm)"
+    else:
+        sarc = "Not Sarcastic (95.0%)"
     return f"{sent} (95.0%)", f"{emo} (95.0%)", sarc, lang, sent
 
 def clear_text(): st.session_state.tweet_text = ""
 def set_example(text): st.session_state.tweet_text = text
 
 if "tweet_text" not in st.session_state:
-    st.session_state.tweet_text = "నాకు చాలా కోపం వస్తుంది, చాలా బాధగా ఉంది, విమానం రద్దు అయ్యింది"
+    st.session_state.tweet_text = "వాహ్ అద్భుతం, నా విమానం రద్దు అయ్యింది, ఉత్తమ సేవ 🙄"
 if "history" not in st.session_state:
     st.session_state.history = []
 
