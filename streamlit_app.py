@@ -20,7 +20,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("<div class='header'><h1>DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
+st.markdown("<div class='header'><h1>🐦 DEEP LEARNING-BASED TWEET<br>SENTIMENT ANALYSIS AND EMOTION DETECTION</h1><h2>Multilingual Sentiment, Emotion & Sarcasm Detection</h2><p>CNN • LSTM • BiLSTM • GRU | English (Core) | Hindi • Telugu • Mixed • Emojis (Extra)</p></div>", unsafe_allow_html=True)
 
 with st.expander("📖 About This Project"):
     st.write("**Problem:** Millions of tweets are posted every day. Understanding sentiment, emotion and sarcasm is difficult.")
